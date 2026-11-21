@@ -1,6 +1,17 @@
-
+# Environment variables
 api/.env
+client/.env
+client/.env.*
+!client/.env.example
+
+# Dependencies
 node_modules/
 api/node_modules/
+client/node_modules/
+
+# Build outputs
 api/dist/
-api/.env
+client/dist/
+
+# Generated TypeScript files
+api/*.tsbuildinfo
