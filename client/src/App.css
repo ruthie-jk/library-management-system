@@ -406,3 +406,290 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+.navbar {
+  width: 100%;
+  min-height: 76px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #17283f;
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(23, 40, 63, 0.12);
+}
+
+.navbar-brand {
+  color: #ffffff;
+  font-family: "Playfair Display", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.navbar-links a {
+  color: #e1e6ed;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.navbar-links a:hover {
+  color: #c49a48;
+}
+
+.reading-list-count {
+  background: #c49a48;
+  color: #17283f;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* RESPONSIVE NAVIGATION */
+
+@media (max-width: 700px) {
+  .navbar {
+    padding: 18px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar-links {
+    justify-content: flex-start;
+    gap: 15px;
+  }
+}
+
+
+/* =================================
+   LOGIN AND AUTHENTICATION PAGES
+================================= */
+
+.auth-container {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 45px 20px;
+  background: #f5f6f8;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 440px;
+  padding: 42px;
+  background: #ffffff;
+  border: 1px solid #ecebe7;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(23, 40, 63, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-form h2 {
+  font-family: "Playfair Display", serif;
+  color: #17283f;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.auth-form > p {
+  color: #727b88;
+  text-align: center;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.auth-form label {
+  color: #17283f;
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 14px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #e1e3e7;
+  border-radius: 9px;
+  outline: none;
+  font-size: 0.95rem;
+  color: #202b3c;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-form input:focus {
+  border-color: #c49a48;
+  box-shadow: 0 0 0 4px rgba(196, 154, 72, 0.12);
+}
+
+.auth-form button {
+  padding: 14px;
+  margin-top: 5px;
+  background: #17283f;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.auth-form button:hover {
+  background: #c49a48;
+  color: #17283f;
+}
+
+.auth-form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-form .error-message {
+  background: #fff0f0;
+  color: #b54747;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 0.9rem;
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.auth-form > p:last-child {
+  margin: 22px 0 0;
+  font-size: 0.9rem;
+}
+
+.auth-form a {
+  color: #a47c32;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-form a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+  .auth-form {
+    padding: 30px 23px;
+  }
+}
+
+
+/* =================================
+   SPACE BOOKING PAGE
+================================= */
+
+.booking-container {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 45px 20px;
+  background: #f5f6f8;
+}
+
+.booking-form {
+  width: 100%;
+  max-width: 520px;
+  padding: 42px;
+  background: #ffffff;
+  border: 1px solid #ecebe7;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(23, 40, 63, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-form h2 {
+  font-family: "Playfair Display", serif;
+  color: #17283f;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.booking-form > p {
+  color: #727b88;
+  text-align: center;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.booking-form label {
+  color: #17283f;
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.booking-form input,
+.booking-form select {
+  width: 100%;
+  padding: 14px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #e1e3e7;
+  border-radius: 9px;
+  outline: none;
+  background: #ffffff;
+  color: #202b3c;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.booking-form input:focus,
+.booking-form select:focus {
+  border-color: #c49a48;
+  box-shadow: 0 0 0 4px rgba(196, 154, 72, 0.12);
+}
+
+.booking-form button {
+  padding: 14px;
+  margin-top: 5px;
+  background: #17283f;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.booking-form button:hover {
+  background: #c49a48;
+  color: #17283f;
+}
+
+.booking-form > p:not(:first-of-type) {
+  color: #727b88;
+}
+
+@media (max-width: 500px) {
+  .booking-form {
+    padding: 30px 23px;
+  }
+}

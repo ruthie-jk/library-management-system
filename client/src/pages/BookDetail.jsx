@@ -2,9 +2,12 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import api from "../api";
+import { useReadingList } from "../context/ReadingListContext";
 
 function BookDetail() {
   const { id } = useParams();
+
+  const { readingList, dispatch } = useReadingList();
 
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -41,6 +44,24 @@ function BookDetail() {
     return <p>Book not found.</p>;
   }
 
+  const isInReadingList = readingList.some(
+    (item) => item.id === book.id
+  );
+
+  const handleReadingList = () => {
+    if (isInReadingList) {
+      dispatch({
+        type: "REMOVE_BOOK",
+        payload: book.id,
+      });
+    } else {
+      dispatch({
+        type: "ADD_BOOK",
+        payload: book,
+      });
+    }
+  };
+
   return (
     <main className="book-detail">
       <Link to="/">← Back to Catalogue</Link>
@@ -59,9 +80,18 @@ function BookDetail() {
         <strong>Created:</strong>{" "}
         {new Date(book.createdAt).toLocaleDateString()}
       </p>
+
+      <button
+        type="button"
+        onClick={handleReadingList}
+        className="reading-list-button"
+      >
+        {isInReadingList
+          ? "Remove from Reading List"
+          : "Add to Reading List"}
+      </button>
     </main>
   );
 }
 
 export default BookDetail;
-
