@@ -1,5 +1,5 @@
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from '@jest/globals';
 import { calculateFine } from './fine-calculator.js';
 
 describe('calculateFine', () => {
