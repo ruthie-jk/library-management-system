@@ -1,15 +1,45 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import api from "../api";
 
 function SpaceBookingPage() {
+  const [spaces, setSpaces] = useState([]);
+  const [loadingSpaces, setLoadingSpaces] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+
   const [formData, setFormData] = useState({
-    space: "",
+    spaceId: "",
     date: "",
     startTime: "",
     endTime: "",
   });
 
   const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("");
+
+  const today = new Date();
+  const localDate = `${today.getFullYear()}-${String(
+    today.getMonth() + 1
+  ).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
+  // Load available spaces from the backend
+  useEffect(() => {
+    const fetchSpaces = async () => {
+      try {
+        const response = await api.get("/spaces");
+        setSpaces(response.data);
+      } catch (error) {
+        setMessage(
+          error.response?.data?.message || "Could not load study spaces."
+        );
+        setMessageType("error");
+      } finally {
+        setLoadingSpaces(false);
+      }
+    };
+
+    fetchSpaces();
+  }, []);
 
   const handleChange = (e) => {
     setFormData({
@@ -18,16 +48,63 @@ function SpaceBookingPage() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setMessage("");
 
     if (formData.endTime <= formData.startTime) {
       setMessage("End time must be later than start time.");
+      setMessageType("error");
       return;
     }
 
-    setMessage("Booking details submitted successfully!");
-    console.log("Booking details:", formData);
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      setMessage("Please log in before booking a space.");
+      setMessageType("error");
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      await api.post(
+        "/bookings",
+        {
+          spaceId: Number(formData.spaceId),
+          date: formData.date,
+          startTime: formData.startTime,
+          endTime: formData.endTime,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setMessage("Booking request submitted successfully!");
+      setMessageType("success");
+
+      setFormData({
+        spaceId: "",
+        date: "",
+        startTime: "",
+        endTime: "",
+      });
+    } catch (error) {
+      const errorMessage = error.response?.data?.message;
+
+      setMessage(
+        Array.isArray(errorMessage)
+          ? errorMessage.join(", ")
+          : errorMessage || "Booking failed. Please try again."
+      );
+      setMessageType("error");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -36,21 +113,30 @@ function SpaceBookingPage() {
         <h2>Book a Study Space</h2>
         <p>Select your preferred space and booking time.</p>
 
-        {message && <p>{message}</p>}
+        {message && (
+          <p role="alert" className={messageType}>
+            {message}
+          </p>
+        )}
 
-        <label htmlFor="space">Select Space</label>
+        <label htmlFor="spaceId">Select Space</label>
         <select
-          id="space"
-          name="space"
-          value={formData.space}
+          id="spaceId"
+          name="spaceId"
+          value={formData.spaceId}
           onChange={handleChange}
           required
+          disabled={loadingSpaces || spaces.length === 0}
         >
-          <option value="">Choose a space</option>
-          <option value="Study Room 1">Study Room 1</option>
-          <option value="Study Room 2">Study Room 2</option>
-          <option value="Computer Lab">Computer Lab</option>
-          <option value="Discussion Room">Discussion Room</option>
+          <option value="">
+            {loadingSpaces ? "Loading spaces..." : "Choose a space"}
+          </option>
+
+          {spaces.map((space) => (
+            <option key={space.id} value={space.id}>
+              {space.name}
+            </option>
+          ))}
         </select>
 
         <label htmlFor="date">Booking Date</label>
@@ -60,7 +146,7 @@ function SpaceBookingPage() {
           name="date"
           value={formData.date}
           onChange={handleChange}
-          min={new Date().toISOString().split("T")[0]}
+          min={localDate}
           required
         />
 
@@ -84,7 +170,12 @@ function SpaceBookingPage() {
           required
         />
 
-        <button type="submit">Submit Booking</button>
+        <button
+          type="submit"
+          disabled={submitting || loadingSpaces || spaces.length === 0}
+        >
+          {submitting ? "Submitting..." : "Submit Booking"}
+        </button>
       </form>
     </div>
   );
